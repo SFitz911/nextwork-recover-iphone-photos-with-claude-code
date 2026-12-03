@@ -1,0 +1,19 @@
+$ rm -rf demo && /workspace/nextwork-portfolio/.venv/bin/python make_sample_backup.py demo/backup && /workspace/nextwork-portfolio/.venv/bin/python recover.py preview demo/backup && /workspace/nextwork-portfolio/.venv/bin/python recover.py recover demo/backup --out demo/recovery-output && /workspace/nextwork-portfolio/.venv/bin/python recover.py gallery --year 2021 --out demo/recovery-output && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_recover.py && rm -rf demo
+
+synthetic backup at demo/backup: 8 camera-roll rows (1 missing file), 2 non-camera rows, 1 directory row
+present  Media/DCIM/100APPLE/IMG_0001.JPG
+present  Media/DCIM/100APPLE/IMG_0002.JPG
+present  Media/DCIM/100APPLE/IMG_0003.JPG
+present  Media/DCIM/101APPLE/IMG_0104.PNG
+present  Media/DCIM/101APPLE/IMG_0105.MOV
+present  Media/DCIM/101APPLE/IMG_0106.HEIC
+MISSING  Media/DCIM/101APPLE/IMG_0107.JPG
+present  Media/DCIM/102APPLE/IMG_0201.MP4
+8 camera-roll media rows (index read from a temporary copy of Manifest.db)
+examined 8: recovered 7, missing 1; audit.csv + demo/recovery-output/gallery.html; original backup unchanged (11 files hash-identical)
+serve locally: python -m http.server 8000 --bind 127.0.0.1 --directory demo/recovery-output
+wrote demo/recovery-output/gallery-2021.html (2 items, no media copied)
+..                                                                       [100%]
+2 passed in 1.01s
+
+[exit code 0]
